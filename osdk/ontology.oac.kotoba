@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/sqrt-space-kv
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.sqrtspacekv.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/sqrt-space-kv")
+  (:iri-base "https://itonami.cloud/ns/sqrt-space-kv#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :sqrt-space-kv/ResidencyPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sqrt-space-kv/entityId)
+    (:required [:sqrt-space-kv/entityId :sqrt-space-kv/policyName :sqrt-space-kv/sqrtExponent :sqrt-space-kv/pagingEnabled :sqrt-space-kv/residentBudgetBytes])
+    (:invariant "residentBytes <= f(S) where f(S) = O(S^alpha) and alpha < 1.0, ensuring mmap paging keeps RSS bounded on unified-memory platforms.")
+    (:meaning "Enforces that resident KV memory stays sub-linear with respect to sequence length S regardless of total context size."))
+
+  (class :sqrt-space-kv/CostModel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sqrt-space-kv/entityId)
+    (:required [:sqrt-space-kv/entityId :sqrt-space-kv/modelFamily :sqrt-space-kv/baseDecodeMs :sqrt-space-kv/slowdownFactor :sqrt-space-kv/memoryOverheadRatio :sqrt-space-kv/calibratedAt])
+    (:invariant "for all generate() calls, tokens(sqrtSpaceCache) == tokens(fullKvCache) at every position, verified end-to-end across multi-token loops.")
+    (:meaning "Guarantees that sqrt-space decode produces token sequences identical to standard full-KV decode."))
+
+  (class :sqrt-space-kv/AttentionKernel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sqrt-space-kv/entityId)
+    (:required [:sqrt-space-kv/entityId :sqrt-space-kv/languageRuntime :sqrt-space-kv/sourceFilePath :sqrt-space-kv/goldenTestPassing :sqrt-space-kv/lastModified :sqrt-space-kv/testCoveragePercent])
+    (:invariant "goldenTestPassing == true for all AttentionKernel instances sharing the same modelFamily and contextLengthTokens.")
+    (:meaning "Ensures Python and Rust implementations of attention, cost model, and residency produce identical numerical outputs."))
+
+  (class :sqrt-space-kv/BenchmarkRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sqrt-space-kv/entityId)
+    (:required [:sqrt-space-kv/entityId :sqrt-space-kv/hardwarePlatform :sqrt-space-kv/modelName :sqrt-space-kv/contextLengthTokens :sqrt-space-kv/decodeThroughputTps :sqrt-space-kv/peakResidentMemoryMiB :sqrt-space-kv/runTimestamp])
+    (:invariant "slowdownFactor is within [2.0, 4.0] for all CostModel instances, reflecting the known cost of sub-linear residency paging.")
+    (:meaning "Documents that the measured decode slowdown is an accepted trade-off, not a defect."))
+
+  (class :sqrt-space-kv/PublicationArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sqrt-space-kv/entityId)
+    (:required [:sqrt-space-kv/entityId :sqrt-space-kv/artifactType :sqrt-space-kv/filePath :sqrt-space-kv/publicationStatus :sqrt-space-kv/versionTag :sqrt-space-kv/lastUpdated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A publishable output such as the arXiv paper, HuggingFace model card, or ADR document."))
+
+  (class :sqrt-space-kv/GoldenFixture
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sqrt-space-kv/entityId)
+    (:required [:sqrt-space-kv/entityId :sqrt-space-kv/fixturePath :sqrt-space-kv/checksumSha256 :sqrt-space-kv/tokenCount :sqrt-space-kv/byteIdenticalVerified :sqrt-space-kv/lastValidated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A reference output used for byte-identical regression testing across Python and Rust implementations."))
+
+  (relation :sqrt-space-kv/policyGovernsBenchmark
+    (:from :sqrt-space-kv/ResidencyPolicy)
+    (:to :sqrt-space-kv/BenchmarkRun)
+    (:foreign-key :sqrt-space-kv/entityId))
+
+  (relation :sqrt-space-kv/costModelCalibratesKernel
+    (:from :sqrt-space-kv/CostModel)
+    (:to :sqrt-space-kv/AttentionKernel)
+    (:foreign-key :sqrt-space-kv/entityId))
+
+  (relation :sqrt-space-kv/kernelValidatedByFixture
+    (:from :sqrt-space-kv/AttentionKernel)
+    (:to :sqrt-space-kv/GoldenFixture)
+    (:foreign-key :sqrt-space-kv/entityId))
+
+  (relation :sqrt-space-kv/benchmarkSupportsArtifact
+    (:from :sqrt-space-kv/BenchmarkRun)
+    (:to :sqrt-space-kv/PublicationArtifact)
+    (:foreign-key :sqrt-space-kv/entityId))
+
+  (relation :sqrt-space-kv/fixtureAnchorsBenchmark
+    (:from :sqrt-space-kv/GoldenFixture)
+    (:to :sqrt-space-kv/BenchmarkRun)
+    (:foreign-key :sqrt-space-kv/entityId))
+
+  (cross-relation :sqrt-space-kv/sqrtSpaceKvToRepositoryAnchor
+    (:from :sqrt-space-kv/ResidencyPolicy)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :sqrt-space-kv/repositoryAnchorId))
+
+  (cross-relation :sqrt-space-kv/sqrtSpaceKvToCanonicalParent
+    (:from :sqrt-space-kv/ResidencyPolicy)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :sqrt-space-kv/canonicalTargetId))
+
+  (action :sqrt-space-kv/promote-residency-policy
+    (:target :sqrt-space-kv/ResidencyPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promote a residency policy from experimental to production status, enabling it to govern benchmark runs."))
+
+  (action :sqrt-space-kv/recalibrate-cost-model
+    (:target :sqrt-space-kv/CostModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a recalibration of the cost model against the latest benchmark measurements to update slowdown and memory overhead estimates."))
+
+  (action :sqrt-space-kv/validate-attention-kernel
+    (:target :sqrt-space-kv/AttentionKernel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run golden regression tests against the attention kernel and update the goldenTestPassing and testCoveragePercent properties."))
+
+  (action :sqrt-space-kv/publish-benchmark-run
+    (:target :sqrt-space-kv/BenchmarkRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a benchmark run as ready for inclusion in publication artifacts, linking it to the corresponding arXiv paper or model card."))
+
+  (action :sqrt-space-kv/archive-golden-fixture
+    (:target :sqrt-space-kv/GoldenFixture)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archive a golden fixture when it is no longer needed for active regression testing, preserving it for historical reproducibility."))
+
+)
