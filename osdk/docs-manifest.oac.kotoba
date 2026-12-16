@@ -1,0 +1,132 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/sqrt-space-kv
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.sqrtspacekv.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/sqrt-space-kv")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 20)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "90-docs/adr/2607101000-sqrt-space-kv-results-home.md")
+    (:md/role :adr)
+    (:md/bytes 2138)
+    (:md/sha256 "4a54539e46e668c31ed9640cdd5f6c62900916fa70b7e77ff363189207afd0f8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "90-docs/adr/2607101010-arxiv-submit-cs-cl.md")
+    (:md/role :adr)
+    (:md/bytes 1455)
+    (:md/sha256 "fc42527ede760bb344411fad6faf1ccb2f7ffee84a23bf6e380b3fc8c0331c6a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "90-docs/adr/2607190900-python-rust-library-port.md")
+    (:md/role :adr)
+    (:md/bytes 4572)
+    (:md/sha256 "942e1ab458b89fb927f80e3cd360cba5990da78863d8278b72ba843f502f504a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "CHANGELOG.md")
+    (:md/role :doc)
+    (:md/bytes 737)
+    (:md/sha256 "a95def8525e52b2bee5141a7f109cfba557d731904c9b7fa72da3966513c9e88"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 2768)
+    (:md/sha256 "c1a62f86e114e94662cc51d13b17b65025088c69d32f4e831b9144fb0823fa63"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8163)
+    (:md/sha256 "486a9e51eb974d06ba2e9b6cc8e71639e10e77e41e6a7e40867f4c5b37114a54"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "RELEASE.md")
+    (:md/role :doc)
+    (:md/bytes 2790)
+    (:md/sha256 "ce6675e7c08bcec6a3aa66390de4d6e27a8dc4487c7c77aa5290a844525efc2b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "RESULTS.md")
+    (:md/role :doc)
+    (:md/bytes 18716)
+    (:md/sha256 "2627695e23132f4ffc5b6926b2893d9e111882f78787631943f41cfe72c38f35"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 304)
+    (:md/sha256 "8d96252dec628f62146728457be1304a7b63dd6b3c314ad3893167d73d64eb80"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "benchmarks/glm-5.2-ud-iq2m-llamacpp-rpc-cpu-moe-2026-07-04.md")
+    (:md/role :doc)
+    (:md/bytes 4298)
+    (:md/sha256 "1f1afe7821bdb9a649fa90972a85dfc9280e38e3f3671e524b88aaa8661984c3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "benchmarks/sqrt-kv-mac-m4-smollm135.md")
+    (:md/role :doc)
+    (:md/bytes 1842)
+    (:md/sha256 "f6efbda5a1b6002727c623f9d0fc3480cfc1abb3c7cdd9415235181c8831d1d2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "benchmarks/sqrt-kv-mac-m4-validation.md")
+    (:md/role :doc)
+    (:md/bytes 6102)
+    (:md/sha256 "4225ec9a97f15ee58736cbe34a6091f52d362004f9caa0944552e9552471f169"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "benchmarks/sqrt-kv-modal-Qwen3.6-35B-A3B.md")
+    (:md/role :doc)
+    (:md/bytes 2647)
+    (:md/sha256 "be9ffa03d8debb99370a611cd217de32cc4fee966e9897e7cd3d280514d23dea"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "benchmarks/sqrt-kv-modal-summary.md")
+    (:md/role :doc)
+    (:md/bytes 1091)
+    (:md/sha256 "754873446930751f88941afab72e3d549e26faea81df95083f1143218a7a12ec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/README.md")
+    (:md/role :readme)
+    (:md/bytes 1393)
+    (:md/sha256 "124ccf6cfe0c1fc3d9ec284df2d78ea26a665543f78fe29a9c924fd369b42417"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/hf_paper_card.md")
+    (:md/role :doc)
+    (:md/bytes 5855)
+    (:md/sha256 "0c7b6272072bc197f6bf9e07d305aa6ca15370fedf5131a674d7bccdf6aa9b65"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/sqrt-space-cosci.md")
+    (:md/role :doc)
+    (:md/bytes 6755)
+    (:md/sha256 "1e2e441b1765dd52caafc949e49210d3418c80c09d9aca3ce83cbfc067cd5349"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "docs/sqrt_space_llm_kv.md")
+    (:md/role :doc)
+    (:md/bytes 15281)
+    (:md/sha256 "03c6554835b9516ba01fb3a9ecaed38e785cf4cce69b02b6f438cd8a6380cb54"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "python/README.md")
+    (:md/role :readme)
+    (:md/bytes 676)
+    (:md/sha256 "ae07bcadbfcc1dea550dbbee190ae6032fdf6397bebc6e984cfaddffc1727186"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "rust/README.md")
+    (:md/role :readme)
+    (:md/bytes 690)
+    (:md/sha256 "7fcdd819ccf802e0173780b1a2964e8422093b99592a752f2e4162483272c5da"))
+
+)
